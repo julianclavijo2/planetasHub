@@ -1,0 +1,32 @@
+<div class="container">
+
+
+    <h1>PLANET HUB</h1>
+    <div class="buscador">
+
+        <app-planet-search (searchChange)="onSearch($event)" (sortChange)="onSort($event)" (itemsPerPageChange)="onItemsPerPageChange($event)"></app-planet-search>
+        <div class="body-container">
+            <div class="planet-list">
+                @if(!isLoading()){
+                @if (planets().length > 0) {
+                @for (planet of planets(); track $index) {
+
+                <app-planet-card [planet]="planet" [index]="$index" (idClick)="onPlanetClick($event)"></app-planet-card>
+                }
+                } @else {
+                <p class="notfound">No se encontró información del planeta.</p>
+                }
+                }@else{
+
+                <div class="loading">
+                    <img src="PLANET.png" alt="loading" />
+                </div>
+                }
+            </div>
+        </div>
+
+    </div>
+</div>
+@if (!isLoading() && details()) {
+    <app-popup  (close)="visiblechange()"  [planetDetails]="planetDetails()" ></app-popup>
+}

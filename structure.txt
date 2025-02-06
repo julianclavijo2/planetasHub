@@ -1,0 +1,18 @@
+src/
+├── app/
+│   ├── core/                     # Servicios y lógica centralizada
+│   │   ├── services/             # Servicios globales (API, estado, etc.)
+│   │   └── interceptors/         # Interceptores HTTP
+│   ├── features/                 # Módulos funcionales
+│   │   ├── planets/              # Módulo de planetas
+│   │   │   ├── components/       # Componentes específicos de planetas
+│   │   │   ├── pages/            # Páginas de planetas (listado y detalle)
+│   │   │   └── planets.routes.ts # Rutas de planetas
+│   ├── shared/                   # Componentes y servicios compartidos
+│   │   ├── components/           # Componentes reutilizables (cards, inputs, etc.)
+│   │   └── models/               # Interfaces y modelos de datos
+│   ├── app.routes.ts             # Rutas principales de la aplicación
+│   └── app.config.ts             # Configuración global de la aplicación
+├── assets/                       # Imágenes, estilos globales, etc.
+├── styles.css                    # Estilos globales
+└── main.ts                       # Punto de entrada de la aplicación

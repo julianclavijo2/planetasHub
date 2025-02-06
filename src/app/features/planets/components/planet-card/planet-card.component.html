@@ -1,0 +1,32 @@
+<div class="containercard"  [ngClass]="{ 'par': index % 2 === 0, 'impar': index % 2 !== 0 }">
+  @if (index % 2 === 0) {
+  <div class="firstsection " >
+    <img [src]="planet.img" alt="">
+  
+    <div class="button"  (click)="onCardClick()">
+      <img src="cursor.png" alt="">
+      <p>Datos curiosos</p>
+    </div>
+  </div>
+  <div class="secondsection" >
+    <h1>{{planet.name}}</h1>
+    <p>{{planet.description}}</p>
+   
+  </div>
+  } @else {
+  <div class="secondsection" >
+    <h1>{{planet.name}}</h1>
+    <p>{{planet.description}}</p>
+  </div>
+  <div class="firstsection" >
+    <img [src]="planet.img" alt="">
+  
+    <div class="button" (click)="onCardClick()" (touchstart)="onCardClick()">
+      <img src="cursor.png" alt="">
+      <p>Datos curiosos</p>
+    </div>
+ 
+  </div>
+  }
+
+</div>

@@ -1,0 +1,29 @@
+
+<div class="searchcontainer">
+    <img src="search.png" alt="search" class="search-icon" />
+    <input type="text" placeholder="Busca tu planeta favorito"  class="search-input" (input)="onInputChange($event)" />
+    <img (click)="signalFilter()" src="settings.png" alt="search" class="search-icon" />
+</div>
+
+@if(isFilterVisible()){
+<div class="filter-container">
+    <!-- Contenido del cuadro de filtro -->
+    <h3>Filtros</h3>
+    <label for="" class="az" (click)="sortPlanets('asc')">
+        <img src="az.png" alt=""  >
+        <p>Filtro asc/desc</p>
+    </label>
+    <label>
+      <input type="checkbox" (click)="setItemsPerPage($event ,3)" />
+      3 Items por pagina
+    </label>
+    <label>
+      <input type="checkbox" (click)="setItemsPerPage($event , 5)"/>
+      5 Items por pagina
+    </label>
+    <!-- Agrega más opciones de filtro según sea necesario -->
+  </div>
+
+}
+<!-- (input)="onSearch($event)" -->
+

@@ -1,0 +1,23 @@
+<div class="popup-overlay" (click)="closePopup()">
+  <div class="popup-content" (click)="$event.stopPropagation()">
+    <button class="close-button" (click)="closePopup()">X</button>
+  <!--   <h2>{{ planetDetails?.name }}</h2>
+    <p>{{ planetDetails?.description }}</p> -->
+    <div class="imageplanet">
+      <div class="background">
+
+      </div>
+      <h1>{{ planetDetails?.spanishName }}</h1>
+      <img class="imgplanet" src="{{planetDetails?.spanishName}}.png" alt="">
+      <img class="like" src="" alt="">
+    </div>
+    <div class="details">
+      <h2>Detalles</h2>
+      <p> {{ planetDetails?.year }}</p>
+      <p> {{ planetDetails?.temp }}</p>
+      <p> {{ planetDetails?.day }}</p>
+      <p> {{ planetDetails?.gravity }}</p>
+    
+    </div>
+  </div>
+</div>
